@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "package_id": "com.gamehub.stardew.automate",
+  "kind": "mod",
+  "version": "1.0.0",
+  "name": "Automate (GameHub)",
+  "description": "Automatically pull finished outputs into connected chests and push raw inputs into adjacent machines across all locations (with path connectors and visual U overlay) in Stardew Valley 1.6.",
+  "authors": [
+    "Pathoschild",
+    "GameHub Mod Team"
+  ],
+  "game": {
+    "id": "steam:413150",
+    "versions": [
+      "1.6.*"
+    ]
+  },
+  "environment": {
+    "game_os": [
+      "windows"
+    ],
+    "arches": [
+      "x64"
+    ]
+  },
+  "requires_interfaces": {
+    "gamehub.plugin": "^1.0.0",
+    "gamehub.writeback": "^1.0.0"
+  },
+  "uses": {
+    "gamehub.plugin": [
+      {
+        "entry": "Automate.ghmod.dll",
+        "kind": "managed",
+        "enabled_by_default": true,
+        "config_file": "config.json"
+      }
+    ],
+    "gamehub.writeback": [
+      {
+        "path": "GameHubMods/com.gamehub.stardew.automate/config.json",
+        "root": "game_dir",
+        "persist": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "AutomationIntervalTicks": 60,
+  "OverlayKey": "U",
+  "ConnectViaPaths": true,
+  "EnableInAllLocations": true,
+  "AutomateShippingBins": false,
+  "ConnectJunimoHuts": true,
+  "OnlyHarvestIridiumCasks": true,
+  "ConnectorFloorIds": []
+}

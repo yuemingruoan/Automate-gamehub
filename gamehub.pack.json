@@ -1,0 +1,9 @@
+{
+  "manifest": "mod.json",
+  "files": [
+    { "from": "Automate.ghmod.dll", "to": "Automate.ghmod.dll" },
+    { "from": "config.json", "to": "config.json" },
+    { "from": "LICENSE", "to": "LICENSE" },
+    { "from": "README.md", "to": "README.md" }
+  ]
+}
