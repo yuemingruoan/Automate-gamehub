@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "com.gamehub.stardew.automate",
   "kind": "mod",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Automate (GameHub)",
   "description": "Automatically pull finished outputs into connected chests and push raw inputs into adjacent machines across all locations (with path connectors and visual U overlay) in Stardew Valley 1.6.",
   "authors": ["Pathoschild", "时雨"],

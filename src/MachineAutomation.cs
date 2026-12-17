@@ -244,7 +244,7 @@ internal static class MachineAutomation
         }
 
         MachineData? machineData = machine.GetMachineData();
-        if (machineData == null || !machineData.HasInput)
+        if (machineData == null || !AcceptsItemInput(machineData))
             return false;
 
         if (!groupInventory.HasAny())
@@ -279,6 +279,31 @@ internal static class MachineAutomation
         finally
         {
             SObject.autoLoadFrom = previousAutoLoad;
+        }
+
+        return false;
+    }
+
+    private static bool AcceptsItemInput(MachineData machineData)
+    {
+        if (machineData.HasInput)
+            return true;
+
+        if (machineData.OutputRules == null || machineData.OutputRules.Count == 0)
+            return false;
+
+        for (int i = 0; i < machineData.OutputRules.Count; i++)
+        {
+            var triggers = machineData.OutputRules[i]?.Triggers;
+            if (triggers == null)
+                continue;
+
+            for (int t = 0; t < triggers.Count; t++)
+            {
+                var trigger = triggers[t];
+                if (trigger != null && trigger.Trigger.HasFlag(MachineOutputTrigger.ItemPlacedInMachine))
+                    return true;
+            }
         }
 
         return false;
