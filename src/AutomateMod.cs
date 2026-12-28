@@ -26,6 +26,7 @@ public sealed class AutomateMod : IGameHubMod
     public void Initialize(IGameHubHost host)
     {
         _host = host ?? throw new ArgumentNullException(nameof(host));
+        ModI18n.Initialize(host.ModDirectory);
         LoadConfig();
 
         _host.Events.OneSecondUpdateTicked += OnOneSecondUpdateTicked;
@@ -245,7 +246,9 @@ public sealed class AutomateMod : IGameHubMod
             _cachedLocationKey = Game1.currentLocation.NameOrUniqueName ?? Game1.currentLocation.Name ?? "";
         }
 
-        string message = _showOverlay ? "Automate Overlay ON" : "Automate Overlay OFF";
+        string message = _showOverlay
+            ? ModI18n.Get("hud.toast.on", "Automate Overlay ON")
+            : ModI18n.Get("hud.toast.off", "Automate Overlay OFF");
         Game1.addHUDMessage(new HUDMessage(message) { noIcon = true, timeLeft = 1800f });
         Game1.playSound(_showOverlay ? "bigSelect" : "bigDeSelect");
     }
@@ -361,7 +364,7 @@ public sealed class AutomateMod : IGameHubMod
                 disconnectedCount += _currentLocationGroups[i].Machines.Count;
         }
 
-        string label = $"AUTOMATE OVERLAY  |  Green: {activeCount} linked   Red: {disconnectedCount} unlinked";
+        string label = ModI18n.Format("hud.banner", "AUTOMATE OVERLAY  |  Green: {0} linked   Red: {1} unlinked", activeCount, disconnectedCount);
         Vector2 size = Game1.smallFont.MeasureString(label);
 
         const int padX = 12;

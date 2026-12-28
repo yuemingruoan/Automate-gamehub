@@ -10,7 +10,7 @@
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <AssemblyTitle>Automate (GameHub)</AssemblyTitle>
     <Product>Automate-gamehub</Product>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
@@ -39,6 +39,10 @@
       <HintPath>$(StardewRefsDir)\xTile.dll</HintPath>
       <Private>false</Private>
     </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\i18n\*.json" LogicalName="i18n/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <Target Name="CopyToPackageRoot" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">

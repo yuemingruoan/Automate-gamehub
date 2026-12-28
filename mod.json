@@ -2,9 +2,9 @@
   "schema_version": 1,
   "package_id": "com.gamehub.stardew.automate",
   "kind": "mod",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "Automate (GameHub)",
-  "description": "Automatically pull finished outputs into connected chests and push raw inputs into adjacent machines across all locations (with path connectors and visual U overlay) in Stardew Valley 1.6.",
+  "description": "Place a chest directly adjacent to machines (or connect them with flooring/paths) to automatically push raw inputs and pull finished outputs across all locations; press U to toggle the green/red connection overlay in Stardew Valley 1.6.",
   "authors": ["Pathoschild", "时雨"],
   "game": {
     "id": "steam:413150",
@@ -22,6 +22,7 @@
   },
   "requires_interfaces": {
     "gamehub.plugin": "^1.0.0",
+    "gamehub.assets": "^1.0.0",
     "gamehub.writeback": "^1.0.0"
   },
   "uses": {
@@ -31,6 +32,12 @@
         "kind": "managed",
         "enabled_by_default": true,
         "config_file": "config.json"
+      }
+    ],
+    "gamehub.assets": [
+      {
+        "dir": "i18n",
+        "mount": "i18n"
       }
     ],
     "gamehub.writeback": [
