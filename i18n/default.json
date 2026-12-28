@@ -1,0 +1,5 @@
+{
+  "hud.toast.on": "Automate Overlay ON",
+  "hud.toast.off": "Automate Overlay OFF",
+  "hud.banner": "AUTOMATE OVERLAY  |  Green: {0} linked   Red: {1} unlinked"
+}

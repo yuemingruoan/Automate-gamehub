@@ -1,8 +1,10 @@
 {
   "manifest": "mod.json",
+  "out": "dist/com.gamehub.stardew.automate-1.0.2.zip",
   "files": [
     { "from": "Automate.ghmod.dll", "to": "Automate.ghmod.dll" },
     { "from": "config.json", "to": "config.json" },
+    { "from": "i18n", "to": "i18n" },
     { "from": "LICENSE", "to": "LICENSE" },
     { "from": "README.md", "to": "README.md" }
   ]
